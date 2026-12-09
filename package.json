@@ -1,0 +1,60 @@
+{
+  "name": "dsh-subagent-deck",
+  "version": "0.2.1",
+  "description": "右侧栏子代理台：在当前会话的右栏启动、查看、续聊与中断子代理，并直接打开原生完整子对话。 A subagent deck in the right sidebar: start, inspect, continue and interrupt subagents of the current session, with their full native conversations in the sidebar.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "docs/images/icon-180.png"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "subagent",
+    "agent",
+    "sidebar",
+    "delegation"
+  ],
+  "author": "laishiliuli",
+  "license": "MIT",
+  "homepage": "https://github.com/laishiliuli/dsh-subagent-deck#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laishiliuli/dsh-subagent-deck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/laishiliuli/dsh-subagent-deck/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.5 <0.3.0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-subagent"
+      ]
+    }
+  }
+}

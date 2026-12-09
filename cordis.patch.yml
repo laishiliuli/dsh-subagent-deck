@@ -1,0 +1,4 @@
+# dsh-subagent-deck bundle patch: inserts the sidebar subagent deck into the profile.
+- insert:
+    - id: subagent-deck
+      name: dsh-subagent-deck
