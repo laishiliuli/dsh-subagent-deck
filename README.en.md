@@ -57,7 +57,7 @@ The plugin uses the host's `webServer`, `subagents`, `agents` and `sessionQuery`
 
 ## Design and safety
 
-- The host registers one local HTTP route, `/api/dsh-subagent-deck/*`, and validates that requests come from loopback (`127.0.0.1` / `::1`).
+- The host registers one local HTTP route, `/api/dsh-subagent-deck/*`, gated first by the DSH connection admission layer (`ctx.connection.requestRejection`; unauthenticated browser requests get 401/403), then by loopback host/peer and same-origin checks (`127.0.0.1` / `::1`).
 - Every subagent operation is authorized by the host's direct parent/child checks. The plugin keeps no second copy of conversation history and only short-lived caches.
 - No telemetry, no uploads, no access to API keys or credentials.
 - Uninstall by removing `dsh-subagent-deck` from the plugin manager, or from the profile's dependency and bundle entries, then restarting.

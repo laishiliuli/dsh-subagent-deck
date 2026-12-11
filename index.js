@@ -27,7 +27,9 @@ const TITLE_TIMEOUT_MS = 8000
 const MAX_TITLE_TASKS = 8
 
 export const name = 'dsh-subagent-deck'
-export const inject = ['webServer', 'subagents', 'agents', 'sessionQuery']
+export const inject = ['webServer', 'subagents', 'agents', 'sessionQuery', 'connection']
+
+const VERSION = '0.2.2'
 
 export function apply(ctx) {
   const stateCache = new Map()
@@ -65,6 +67,10 @@ function createHandler(ctx, state) {
     try {
       if (state.closed) return send(503, { ok: false, error: '插件已停止' })
       pruneRuns(state)
+      // 先走 DSH 宿主的连接准入层（浏览器认证 / 连接信任），再叠加本机回环栅栏。
+      // 不接入这一层时，任何本机网页都能直接调用这些路由；接入后未认证请求返回 401/403。
+      const rejection = ctx.connection?.requestRejection?.(req)
+      if (rejection !== undefined) return send(rejection, { ok: false, error: '需要 DSH 授权' })
       // 与 dsh-seo-geo-workbench 相同的本机工作台栅栏：只接受回环 Host、
       // 回环对端、同源 Origin，并要求一个非简单请求头（浏览器无法被跨站伪造）。
       if (!isTrustedRequest(req)) return send(403, { ok: false, error: '仅支持本机工作台访问' })
@@ -73,7 +79,7 @@ function createHandler(ctx, state) {
       const op = pathname.startsWith(`${API}/`) ? pathname.slice(API.length + 1) : ''
 
       if (req.method === 'GET' && op === 'health') {
-        return send(200, { ok: true, plugin: name, version: '0.2.0', bridge: 'plugin-owned' })
+        return send(200, { ok: true, plugin: name, version: VERSION, bridge: 'plugin-owned' })
       }
       if (req.method !== 'POST') return send(405, { ok: false, error: '只接受 POST' })
       if (req.headers[REQUEST_TAG] !== '1') return send(403, { ok: false, error: '缺少本地工作台标识' })

@@ -59,7 +59,7 @@ dsh plugin --profile desktop add ./dsh-subagent-deck
 
 ## 设计与安全
 
-- Host 侧只注册一个本地 HTTP 路由 `/api/dsh-subagent-deck/*`，并校验请求来自回环地址（`127.0.0.1` / `::1`）。
+- Host 侧只注册一个本地 HTTP 路由 `/api/dsh-subagent-deck/*`：先经 DSH 宿主的连接准入层（`ctx.connection.requestRejection`，未认证的浏览器请求直接返回 401/403），再校验回环 Host、回环对端与同源 Origin（`127.0.0.1` / `::1`）。
 - 所有子代理操作都由宿主的直接父子授权校验；插件不持久化第二份会话历史，只做短时缓存。
 - 不收集、不上传任何数据，不读取 API key 或凭据。
 - 卸载：在插件管理中移除 `dsh-subagent-deck`，或在 profile 中移除依赖与 bundle 条目后重启。
