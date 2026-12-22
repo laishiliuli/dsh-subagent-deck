@@ -29,7 +29,7 @@ const MAX_TITLE_TASKS = 8
 export const name = 'dsh-subagent-deck'
 export const inject = ['webServer', 'subagents', 'agents', 'sessionQuery', 'connection']
 
-const VERSION = '0.2.2'
+const VERSION = '0.2.3'
 
 export function apply(ctx) {
   const stateCache = new Map()

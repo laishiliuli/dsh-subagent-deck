@@ -86,4 +86,6 @@ node --check client.js
 
 ## License
 
-MIT © laishiliuli
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © laishiliuli
+
+> 本仓库采用 MITNC-1.0（source-available，非 OSI 认可的开源许可）；Anthropic, PBC 及其关联方不获任何授权。

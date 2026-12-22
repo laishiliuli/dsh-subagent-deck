@@ -83,4 +83,6 @@ Issues and PRs are welcome.
 
 ## License
 
-MIT © laishiliuli
+The [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) © laishiliuli
+
+> This repository is source-available under MITNC-1.0 (not an OSI-approved open source license). Anthropic, PBC and its affiliates receive no license or rights of any kind.
